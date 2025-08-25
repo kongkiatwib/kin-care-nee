@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>สมุดบันทึกการ กิน-แค่-นี้</title>
+</head>
+<body>
+<script>
+const APP_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx8KyFPOlShhxhai7GmbIdjttk1pLBgV-opqS_zvZUIJpkYapiyqSgkOgQ28Mldq36NtQ/exec';
+
+function selectMood(event, emoji, text) {
+    document.querySelectorAll('.mood-btn').forEach(btn => btn.classList.remove('selected'));
+    event.currentTarget.classList.add('selected');
+    selectedMood = emoji;
+    selectedMoodText = text;
+}
+
+function logout() {
+    if (currentUser) {
+        localStorage.removeItem(`mealTrackerData_${currentUser.userId}`);
+        localStorage.removeItem('mealTrackerUser');
+    }
+}
+</script>
+</body>
+</html>
